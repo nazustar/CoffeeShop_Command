@@ -1,9 +1,12 @@
 package src;
 
+import java.util.ArrayList;
+
 import src.CoffeeMaker.CoffeeMaker;
 import src.CoffeeMaker.MakeStrongCoffee;
 import src.CoffeeMaker.MakeWeakCoffee;
 import src.Command.Kitchen;
+import src.Command.Order;
 import src.Squeezer.SqueezeLemon;
 import src.Squeezer.SqueezeOrange;
 import src.Squeezer.Squeezer;
@@ -11,11 +14,11 @@ import src.Toaster.PoorlyToastedBread;
 import src.Toaster.Toaster;
 import src.Toaster.WellToastedBread;
 
-public class App {
+public class Waiter {
     public static void main(String[] args) {
         Kitchen kitchen = new Kitchen();
 
-        // 
+        // Recievers.
         CoffeeMaker coffeeMaker = new CoffeeMaker();
         Squeezer squeezer = new Squeezer();
         Toaster toaster = new Toaster();
@@ -30,30 +33,40 @@ public class App {
         WellToastedBread toastedBread = new WellToastedBread(toaster);
         PoorlyToastedBread poorlyToasted = new PoorlyToastedBread(toaster);
 
+        // Order list.
 
-        // Orden 1...
         System.out.println("----ORDEN 1----");
-        kitchen.setOrder(strongCoffee);
-        kitchen.requestOrder();
+        ArrayList<src.Command.Command> order1 = new ArrayList<>();
+        order1.add(strongCoffee);
+        order1.add(toastedBread);
 
+        kitchen.addOrder(new Order(order1));
 
-        // Orden 2...
         System.out.println("----ORDEN 2----");
-        kitchen.setOrder(poorlyToasted);
-        kitchen.requestOrder();
+        ArrayList<src.Command.Command> order2 = new ArrayList<>();
+        order2.add(poorlyToasted);
+        order2.add(squeezeLemon);
 
-        kitchen.setOrder(squeezeLemon);
-        kitchen.requestOrder();
+        kitchen.addOrder(new Order(order2));
 
-        // Orden 3.
-        System.out.println("----ORDEN 4----");
-        kitchen.setOrder(weakCoffee);
-        kitchen.requestOrder();
+        System.out.println("----ORDEN 3----");
+        ArrayList<src.Command.Command> order3 = new ArrayList<>();
+        order3.add(weakCoffee);
+        order3.add(squeezeOrange);
+        order3.add(toastedBread);
 
-        kitchen.setOrder(squeezeOrange);
-        kitchen.requestOrder();
+        kitchen.addOrder(new Order(order3));
 
-        kitchen.setOrder(toastedBread);
-        kitchen.requestOrder();
+        // Delete and order.
+        kitchen.cancelOrder(1);
+
+        // Modify an order.
+        ArrayList<src.Command.Command> modifiedOrder = new ArrayList<>();
+        modifiedOrder.add(strongCoffee);
+
+        kitchen.modifyOrder(0, new Order(modifiedOrder));
+
+        System.out.println("----PROCESANDO PEDIDOS----");
+        kitchen.processOrders();
     }
 }
