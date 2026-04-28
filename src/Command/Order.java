@@ -14,8 +14,13 @@ public class Order implements Command {
 
     @Override
     public void execute() {
+        System.out.println("Preparing order...");
+
+        // This command will execute all the items of the order.
         for(Command c : items){
             c.execute();
         }
+
+        System.out.println("Order ready!");
     }
 }
